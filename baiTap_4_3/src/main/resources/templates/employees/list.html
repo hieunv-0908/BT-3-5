@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Employee List</title>
+</head>
+<body>
+    <h1>Employee List</h1>
+
+    <div th:if="${message}" style="color: green;">
+        <p th:text="${message}"></p>
+    </div>
+    <div th:if="${error}" style="color: red;">
+        <p th:text="${error}"></p>
+    </div>
+
+    <form method="get" action="/employees">
+        <label>Name: <input type="text" name="name" th:value="${name}"/></label>
+        <label>Department:
+            <select name="departmentId">
+                <option value="">All</option>
+                <option th:each="dept : ${departments}" th:value="${dept.id}" th:text="${dept.name}" th:selected="${dept.id == departmentId}"></option>
+            </select>
+        </label>
+        <label>Min Age: <input type="number" name="minAge" th:value="${minAge}"/></label>
+        <label>Max Age: <input type="number" name="maxAge" th:value="${maxAge}"/></label>
+        <input type="hidden" name="sort" th:value="${sort}"/>
+        <button type="submit">Search</button>
+    </form>
+
+    <a href="/employees/new">Add New Employee</a>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th><a href="#" th:href="@{/employees(sort='name', name=${name}, departmentId=${departmentId}, minAge=${minAge}, maxAge=${maxAge})}">Name</a></th>
+                <th>Age</th>
+                <th>Avatar</th>
+                <th>Status</th>
+                <th>Department</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="emp : ${employees}">
+                <td th:text="${emp.name}"></td>
+                <td th:text="${emp.age}"></td>
+                <td><img th:if="${emp.avatar}" th:src="'/uploads/' + ${emp.avatar}" width="50" height="50"/></td>
+                <td th:text="${emp.status}"></td>
+                <td th:text="${emp.department?.name}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div>
+        <span th:if="${currentPage > 0}">
+            <a th:href="@{/employees(page=${currentPage - 1}, sort=${sort}, name=${name}, departmentId=${departmentId}, minAge=${minAge}, maxAge=${maxAge})}">Previous</a>
+        </span>
+        <span th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+            <a th:if="${i != currentPage}" th:href="@{/employees(page=${i}, sort=${sort}, name=${name}, departmentId=${departmentId}, minAge=${minAge}, maxAge=${maxAge})}" th:text="${i + 1}"></a>
+            <span th:if="${i == currentPage}" th:text="${i + 1}"></span>
+        </span>
+        <span th:if="${currentPage < totalPages - 1}">
+            <a th:href="@{/employees(page=${currentPage + 1}, sort=${sort}, name=${name}, departmentId=${departmentId}, minAge=${minAge}, maxAge=${maxAge})}">Next</a>
+        </span>
+    </div>
+</body>
+</html>

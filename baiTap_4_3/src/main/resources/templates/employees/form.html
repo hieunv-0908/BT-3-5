@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Employee</title>
+</head>
+<body>
+    <h1>Add New Employee</h1>
+
+    <form method="post" action="/employees" enctype="multipart/form-data">
+        <label>Name: <input type="text" name="name" required/></label><br/>
+        <label>Age: <input type="number" name="age" required/></label><br/>
+        <label>Status: <input type="text" name="status" required/></label><br/>
+        <label>Department:
+            <select name="department.id">
+                <option value="">None</option>
+                <option th:each="dept : ${departments}" th:value="${dept.id}" th:text="${dept.name}"></option>
+            </select>
+        </label><br/>
+        <label>Avatar: <input type="file" name="avatarFile"/></label><br/>
+        <button type="submit">Save</button>
+    </form>
+
+    <a href="/employees">Back to List</a>
+</body>
+</html>
